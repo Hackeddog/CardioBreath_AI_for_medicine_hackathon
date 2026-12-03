@@ -17,6 +17,9 @@ short_description: Single-Lead ECG Sleep Apnea Screening (AUROC 0.972)
 
 > Built for **AI for Medicine: A Global Student Hackathon on the Future of Care** (Open Health AI Collective · Devpost).
 
+### Documentation Paper
+📄 **[CardioBreath: Calibrated Sleep Apnea Pre-Screening from a Single-Lead ECG (PDF)](docs/CardioBreath.pdf)** — Full 26-page TRIPOD+AI-aligned research documentation covering clinical background, related work, cohort characteristics, signal processing & model architecture, locked held-out evaluation (`x01–x35`), independent multi-seed CPU reproduction, error analysis, limitations & harm analysis, and reproducibility.
+
 ---
 
 ## 1. The Clinical Problem & Target Beneficiary
@@ -144,11 +147,19 @@ docker run -p 7860:7860 cardiobreath
 
 ---
 
-## 6. Attribution & AI Tool Disclosure
+## 6. AI Tools Disclosure & Attribution
 
+### AI Tools Used
+In accordance with hackathon guidelines, we disclose all AI tools used during development:
+* **Antigravity (Gemini):** Assisted with repository scaffolding, biomedical DSP (`src/dsp.py`) and PyTorch/ONNX model implementation (`src/models.py`, `src/calibration.py`), FastAPI inference endpoints, standalone Python packaging, backend test authoring, and documentation drafting.
+* **Claude (Anthropic):** Assisted with frontend UI/UX redesign and React components (`frontend/`), bug fixes, Playwright E2E/accessibility tests, and demo video scripting/assembly (`docs/demo/`).
+* **Microsoft Edge Neural TTS (`en-US-AndrewMultilingualNeural`):** Synthesized the voiceover narration for the walkthrough video (`docs/demo/cardiobreath-demo.mp4`).
+
+All clinical scoping, architectural and ablation decisions, GPU training runs, locked held-out evaluations (`x01–x35`), and code reviews were directed, executed, and verified by the team.
+
+### Attribution
 * **Dataset Attribution:** Penzel T, Moody GB, Mark RG, Goldberger AL, Peter JH. *The Apnea-ECG Database.* Computers in Cardiology 2000; 27:255–258. Goldberger AL et al. *PhysioBank, PhysioToolkit, and PhysioNet.* Circulation 2000; 101(23):e215–e220.
 * **Open-Source Libraries:** PyTorch, ONNX Runtime, WFDB, NeuroKit2, SciPy, LightGBM, scikit-learn, FastAPI, Next.js, Tailwind CSS, Recharts.
-* **AI Tool Disclosure:** AI coding assistants (Antigravity / Gemini) were used to assist with code scaffolding, DSP/PyTorch implementation, UI components, documentation drafting, and automated test authoring; all modeling choices, training runs, and held-out evaluations were executed and verified by the team.
 
 ---
 
